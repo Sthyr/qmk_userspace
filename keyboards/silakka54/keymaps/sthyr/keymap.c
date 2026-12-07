@@ -1,10 +1,12 @@
 // Keymap Silakka54 de Sthyr, traducido desde Vial (vial.vil).
-// Distribución del sistema: español latinoamericano. Los alias ES_* vienen de
-// keymap_spanish_latin_america.h y muestran el carácter que produce cada tecla.
+// Distribución del sistema: inglés internacional con AltGr, us(altgr-intl).
+// Los símbolos ASCII son los de un teclado US (KC_*), sin teclas muertas;
+// los caracteres del español salen con AltGr (alias AI_* más abajo).
+// Tecla Compose del sistema en Bloq Despl (opción de XKB compose:sclk),
+// usada por la macro de la raya.
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include QMK_KEYBOARD_H
-#include "keymap_spanish_latin_america.h"
 
 enum layers {
     _BASE, _NAV, _NUM, _SYM, _MOUSE, _GAME
@@ -27,32 +29,31 @@ enum layers {
 #define TAB_CTL LCTL_T(KC_TAB)   // Tab al tocar, Ctrl al mantener
 #define ENT_SYM LT(_SYM, KC_ENT)
 
-// Tecla \ de un teclado US. En Linux equivale a la tecla ISO que usa ES_RCBR,
-// así que con distribución latinoamericana da los mismos símbolos.
-#define K_RCBR  KC_BSLS          // }
-#define K_RBRC  S(KC_BSLS)       // ]
-#define K_GRV   RALT(KC_BSLS)    // `
+// Español con us(altgr-intl): AltGr + tecla
+#define AI_NTIL RALT(KC_N)       // ñ (Ñ con Shift)
+#define AI_ACUT RALT(KC_QUOT)    // ´ tecla muerta: ´ + vocal = vocal con tilde
+#define AI_IQUE RALT(KC_SLSH)    // ¿
+#define AI_IEXL RALT(S(KC_1))    // ¡
 
 // Atajos de Emacs en la capa Navegación
 #define E_MARCA C(KC_SPC)        // C-SPC: poner marca (Ctrl y Espacio comparten pulgar)
-#define E_DESH  C(ES_SLSH)       // C-/: deshacer (undo)
-#define E_REH   C(A(ES_UNDS))    // C-M-_: rehacer (undo-redo)
+#define E_DESH  C(KC_SLSH)       // C-/: deshacer (undo)
+#define E_REH   C(A(KC_UNDS))    // C-M-_: rehacer (undo-redo)
 #define E_TABS  C(KC_TAB)        // C-TAB: pestaña siguiente (Ctrl está en la tecla Tab)
 #define E_TABA  C(S(KC_TAB))     // C-S-TAB: pestaña anterior
 
 enum custom_keycodes {
     M_ACUTE = SAFE_RANGE, // Tilde suelta (´): tecla muerta dos veces
-    M_CIRC,               // ^ suelto (en latam ^ es tecla muerta)
-    M_GRV,                // ` suelto (en latam ` es tecla muerta)
+    M_RAYA,               // Raya (—): Compose + - - -
 };
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     // Base: Colemak-DH con home row mods
     [_BASE] = LAYOUT(
-        ES_MINS,   ES_AT,     ES_IEXL,   ES_EXLM,   ES_IQUE,   ES_QUES,       XXXXXXX,   ES_QUOT,   ES_DQUO,   KC_APP,    XXXXXXX,   KC_PSCR,
-        KC_ESC,    KC_Q,      KC_W,      KC_F,      KC_P,      KC_B,          KC_J,      KC_L,      KC_U,      KC_Y,      ES_NTIL,   KC_DEL,
-        TG(_GAME), HM_A,      HM_R,      HM_S,      T_MOU,     HM_G,          M_NUM,     HM_N,      HM_E,      HM_I,      HM_O,      ES_SCLN,
-        CW_TOGG,   KC_Z,      KC_X,      KC_C,      KC_D,      KC_V,          KC_K,      KC_H,      KC_COMM,   KC_DOT,    ES_MINS,   ES_ACUT,
+        KC_MINS,   KC_AT,     AI_IEXL,   KC_EXLM,   AI_IQUE,   KC_QUES,       XXXXXXX,   KC_QUOT,   KC_DQUO,   KC_APP,    XXXXXXX,   KC_PSCR,
+        KC_ESC,    KC_Q,      KC_W,      KC_F,      KC_P,      KC_B,          KC_J,      KC_L,      KC_U,      KC_Y,      AI_NTIL,   KC_DEL,
+        TG(_GAME), HM_A,      HM_R,      HM_S,      T_MOU,     HM_G,          M_NUM,     HM_N,      HM_E,      HM_I,      HM_O,      KC_SCLN,
+        CW_TOGG,   KC_Z,      KC_X,      KC_C,      KC_D,      KC_V,          KC_K,      KC_H,      KC_COMM,   KC_DOT,    KC_MINS,   AI_ACUT,
                                          KC_ESC,    SPC_NAV,   TAB_CTL,       ENT_SYM,   KC_BSPC,   KC_DEL
     ),
     // Navegación (mantener Espacio): F1-F12, flechas, atajos de Emacs y bootloader
@@ -77,12 +78,13 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     // en meñique y columna interior. Parejas en espejo: abre a la izquierda,
     // cierra a la derecha, mismo dedo. : y ; en los meñiques de la fila base
     // (Python, Rust ::, comandos de Vim/Helix; fin de línea en C/Rust).
+    // Pulgar izquierdo: raya (—), guion (-) y guion bajo (_) juntos.
     [_SYM] = LAYOUT(
         _______, _______, _______, _______, _______, _______,     _______, _______, _______, _______, _______, _______,
-        _______, ES_IQUE, ES_QUES, ES_EQL,  ES_LBRC, ES_PERC,     M_ACUTE, K_RBRC,  M_CIRC,  ES_ASTR, ES_PIPE, _______,
-        _______, ES_COLN, ES_DQUO, ES_LPRN, ES_LCBR, ES_NUMB,     ES_AMPR, K_RCBR,  ES_RPRN, ES_BSLS, ES_SCLN, KC_RALT,
-        _______, ES_IEXL, ES_EXLM, ES_DLR,  ES_PLUS, ES_TILD,     M_GRV,   ES_SLSH, ES_QUOT, ES_LABK, ES_RABK, ES_AT,
-                                   _______, ES_MINS, ES_UNDS,     _______, _______, _______
+        _______, AI_IQUE, KC_QUES, KC_EQL,  KC_LBRC, KC_PERC,     M_ACUTE, KC_RBRC, KC_CIRC, KC_ASTR, KC_PIPE, _______,
+        _______, KC_COLN, KC_DQUO, KC_LPRN, KC_LCBR, KC_HASH,     KC_AMPR, KC_RCBR, KC_RPRN, KC_BSLS, KC_SCLN, KC_RALT,
+        _______, AI_IEXL, KC_EXLM, KC_DLR,  KC_PLUS, KC_TILD,     KC_GRV,  KC_SLSH, KC_QUOT, KC_LABK, KC_RABK, KC_AT,
+                                   M_RAYA,  KC_MINS, KC_UNDS,     _______, _______, _______
     ),
     // Mouse y multimedia (mantener T, o combo H + , para fijarla)
     [_MOUSE] = LAYOUT(
@@ -118,18 +120,18 @@ const uint16_t PROGMEM combo_acut[]  = {KC_COMM, KC_DOT, COMBO_END};
 const uint16_t PROGMEM combo_mouse[] = {KC_H, KC_COMM, COMBO_END};
 combo_t key_combos[] = {
     COMBO(combo_esc,   KC_ESC),     // W + F -> Esc
-    COMBO(combo_acut,  ES_ACUT),    // , + . -> ´ (tecla muerta)
+    COMBO(combo_acut,  AI_ACUT),    // , + . -> ´ (tecla muerta)
     COMBO(combo_mouse, TG(_MOUSE)), // H + , -> activar/desactivar Mouse
 };
 
-// Caps Word con el layout latinoamericano: qué teclas siguen en mayúsculas.
-// (La versión de QMK asume el layout de EE. UU., donde - y _ están en otra tecla.)
+// Caps Word: qué teclas siguen en mayúsculas. Se reemplaza la versión de QMK
+// para incluir la ñ (AltGr+n, con Shift = Ñ) y la tilde muerta (CAMIÓN).
 bool caps_word_press_user(uint16_t keycode) {
     switch (keycode) {
         // Con Shift: letras, Ñ y - (que pasa a _)
         case KC_A ... KC_Z:
-        case ES_NTIL:
-        case ES_MINS:
+        case AI_NTIL:
+        case KC_MINS:
             add_weak_mods(MOD_BIT(KC_LSFT));
             return true;
         // Sin Shift: números, borrar, _ y la tilde (para escribir CAMIÓN)
@@ -137,8 +139,8 @@ bool caps_word_press_user(uint16_t keycode) {
         case KC_P1 ... KC_P0:
         case KC_BSPC:
         case KC_DEL:
-        case ES_UNDS:
-        case ES_ACUT:
+        case KC_UNDS:
+        case AI_ACUT:
             return true;
         // Cualquier otra tecla (espacio, puntuación...) apaga Caps Word
         default:
@@ -147,26 +149,22 @@ bool caps_word_press_user(uint16_t keycode) {
 }
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+    if (!record->event.pressed) {
+        return true;
+    }
     switch (keycode) {
         case M_ACUTE:
-            if (record->event.pressed) {
-                // ´ + espacio da ' (regla de las tablas Compose de Linux);
-                // la tecla muerta dos veces sí da ´ suelta.
-                tap_code(ES_ACUT);
-                tap_code(ES_ACUT);
-            }
+            // ´ + espacio da ' (regla de las tablas Compose de Linux);
+            // la tecla muerta dos veces sí da ´ suelta.
+            tap_code16(AI_ACUT);
+            tap_code16(AI_ACUT);
             return false;
-        case M_CIRC:
-            if (record->event.pressed) {
-                tap_code16(ES_CIRC); // tecla muerta ^
-                tap_code(KC_SPC);    // + espacio = ^ suelto
-            }
-            return false;
-        case M_GRV:
-            if (record->event.pressed) {
-                tap_code16(K_GRV);   // tecla muerta `
-                tap_code(KC_SPC);    // + espacio = ` suelto
-            }
+        case M_RAYA:
+            // Compose (Bloq Despl con compose:sclk) + - - - = —
+            tap_code(KC_SCRL);
+            tap_code(KC_MINS);
+            tap_code(KC_MINS);
+            tap_code(KC_MINS);
             return false;
     }
     return true;

@@ -1,5 +1,6 @@
 # Configuración de keymap-drawer para el keymap sthyr (Silakka54).
-# Leyendas de los alias de la distribución latinoamericana (ES_*) y alias propios.
+# Leyendas para la distribución us(altgr-intl): símbolos US (KC_*), español con
+# AltGr (AI_*) y alias propios.
 parse_config:
   # Home row mods y mod-taps definidos con #define en keymap.c
   raw_binding_map:
@@ -17,7 +18,7 @@ parse_config:
     HM_E: {t: E, h: Shift}
     HM_I: {t: I, h: Alt}
     HM_O: {t: O, h: Super}
-  qmk_remove_keycode_prefix: [KC_, ES_]
+  qmk_remove_keycode_prefix: [KC_]
   toggle_label: fijar
   modifier_fn_map:
     left_ctrl: Ctrl
@@ -42,52 +43,43 @@ parse_config:
     RCTL: Ctrl
     LGUI: Super
     MEH: Meh
-    ES_PIPE: '|'
-    ES_QUOT: ''''
-    ES_IQUE: '¿'
-    ES_ACUT: '´'
-    ES_PLUS: '+'
-    ES_NTIL: 'Ñ'
     CW_TOGG: Caps Word
-    ES_LCBR: '{'
-    ES_RCBR: '}'
-    ES_LABK: '<'
-    ES_COMM: ','
-    ES_DOT: '.'
-    ES_MINS: '-'
-    ES_MORD: '°'
-    ES_EXLM: '!'
-    ES_DQUO: '"'
-    ES_NUMB: '#'
-    ES_DLR: '$'
-    ES_PERC: '%'
-    ES_AMPR: '&'
-    ES_SLSH: '/'
-    ES_LPRN: '('
-    ES_RPRN: ')'
-    ES_EQL: '='
-    ES_QUES: '?'
-    ES_IEXL: '¡'
-    ES_DIAE: '¨'
-    ES_ASTR: '*'
-    ES_LBRC: '['
-    ES_RBRC: ']'
-    ES_RABK: '>'
-    ES_SCLN: ';'
-    ES_COLN: ':'
-    ES_UNDS: '_'
-    ES_NOT: '¬'
-    ES_BSLS: '\'
-    ES_AT: '@'
-    ES_TILD: '~'
-    ES_CIRC: '^'
-    ES_GRV: '`'
-    K_RCBR: '}'
-    K_RBRC: ']'
-    K_GRV: '`'
+    AI_NTIL: 'Ñ'
+    AI_ACUT: '´'
+    AI_IQUE: '¿'
+    AI_IEXL: '¡'
+    M_RAYA: '— raya'
+    KC_MINS: '-'
+    KC_EQL: '='
+    KC_LBRC: '['
+    KC_RBRC: ']'
+    KC_BSLS: '\'
+    KC_SCLN: ';'
+    KC_QUOT: ''''
+    KC_GRV: '`'
+    KC_SLSH: '/'
+    KC_EXLM: '!'
+    KC_AT: '@'
+    KC_HASH: '#'
+    KC_DLR: '$'
+    KC_PERC: '%'
+    KC_CIRC: '^'
+    KC_AMPR: '&'
+    KC_ASTR: '*'
+    KC_LPRN: '('
+    KC_RPRN: ')'
+    KC_UNDS: '_'
+    KC_PLUS: '+'
+    KC_LCBR: '{'
+    KC_RCBR: '}'
+    KC_PIPE: '|'
+    KC_COLN: ':'
+    KC_DQUO: '"'
+    KC_TILD: '~'
+    KC_LABK: '<'
+    KC_RABK: '>'
+    KC_QUES: '?'
     M_ACUTE: '´ suelta'
-    M_CIRC: '^'
-    M_GRV: '`'
     KC_NO: ''
     KC_SPC: '␣'
     KC_BSPC: '⌫'
