@@ -41,7 +41,7 @@ enum layers {
 #define E_TABA  C(S(KC_TAB))     // C-S-TAB: pestaña anterior
 
 enum custom_keycodes {
-    M_ACUTE = SAFE_RANGE, // Macro 0 de Vial: escribe una tilde suelta (´)
+    M_ACUTE = SAFE_RANGE, // Tilde suelta (´): tecla muerta dos veces
     M_CIRC,               // ^ suelto (en latam ^ es tecla muerta)
     M_GRV,                // ` suelto (en latam ` es tecla muerta)
 };
@@ -71,12 +71,17 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         _______, KC_PSLS, KC_1,    KC_2,    KC_3,    KC_PMNS,     _______, _______, _______, _______, _______, _______,
                                    KC_COMM, KC_0,    KC_DOT,      _______, _______, _______
     ),
-    // Símbolos (mantener Enter)
+    // Símbolos (mantener Enter). Ordenados por frecuencia en Python, C, Rust,
+    // LaTeX, Elisp, prosa (es/en) y Vim/Helix: lo más usado en anular/medio/
+    // índice de la fila base, luego fila superior/inferior, y lo menos usado
+    // en meñique y columna interior. Parejas en espejo: abre a la izquierda,
+    // cierra a la derecha, mismo dedo. : y ; en los meñiques de la fila base
+    // (Python, Rust ::, comandos de Vim/Helix; fin de línea en C/Rust).
     [_SYM] = LAYOUT(
         _______, _______, _______, _______, _______, _______,     _______, _______, _______, _______, _______, _______,
-        _______, ES_AT,   ES_IQUE, ES_QUES, ES_LCBR, K_RCBR,      M_ACUTE, ES_DLR,  ES_PERC, ES_AMPR, M_CIRC,  _______,
-        _______, ES_DQUO, ES_QUOT, ES_EQL,  ES_LPRN, ES_RPRN,     ES_PLUS, ES_ASTR, ES_LABK, ES_RABK, ES_NUMB, KC_RALT,
-        _______, ES_TILD, ES_IEXL, ES_EXLM, ES_LBRC, K_RBRC,      ES_MINS, ES_SLSH, ES_PIPE, ES_BSLS, M_GRV,   _______,
+        _______, ES_IQUE, ES_QUES, ES_EQL,  ES_LBRC, ES_PERC,     M_ACUTE, K_RBRC,  M_CIRC,  ES_ASTR, ES_PIPE, _______,
+        _______, ES_COLN, ES_DQUO, ES_LPRN, ES_LCBR, ES_NUMB,     ES_AMPR, K_RCBR,  ES_RPRN, ES_BSLS, ES_SCLN, KC_RALT,
+        _______, ES_IEXL, ES_EXLM, ES_DLR,  ES_PLUS, ES_TILD,     M_GRV,   ES_SLSH, ES_QUOT, ES_LABK, ES_RABK, ES_AT,
                                    _______, ES_MINS, ES_UNDS,     _______, _______, _______
     ),
     // Mouse y multimedia (mantener T, o combo H + , para fijarla)
@@ -145,8 +150,10 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
         case M_ACUTE:
             if (record->event.pressed) {
-                tap_code(ES_ACUT); // tecla muerta ´
-                tap_code(KC_SPC);  // + espacio = ´ suelta
+                // ´ + espacio da ' (regla de las tablas Compose de Linux);
+                // la tecla muerta dos veces sí da ´ suelta.
+                tap_code(ES_ACUT);
+                tap_code(ES_ACUT);
             }
             return false;
         case M_CIRC:
