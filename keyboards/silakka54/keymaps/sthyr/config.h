@@ -3,6 +3,10 @@
 
 #pragma once
 
+// Split: cada mitad guarda en EEPROM si es izquierda o derecha.
+// Se graba al flashear con -bl uf2-split-left / uf2-split-right.
+#define EE_HANDS
+
 // Tap-hold (home row mods, Ctrl y teclas de capa en los pulgares)
 #define TAPPING_TERM 200
 #define PERMISSIVE_HOLD   // mod + tecla tocada y soltada dentro del mod = hold
