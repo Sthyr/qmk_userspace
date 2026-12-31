@@ -17,7 +17,7 @@ mkdir -p "$DIR/img"
 qmk c2json -q --no-cpp -kb "$KB" -km "$KM" "$KEYMAP_C" -o "$TMP/raw.json"
 python3 "$DIR/keymap_prep.py" "$KEYMAP_C" "$TMP/raw.json" > "$TMP/keymap.json"
 keymap -c "$DIR/keymap_drawer.yaml" parse -q "$TMP/keymap.json" -c 12 \
-    -l Base Navegación Números Símbolos Mouse Juegos > "$DIR/$KM.yaml"
+    -l Base Navegación Números Símbolos Función Mouse Juegos > "$DIR/$KM.yaml"
 # keymap-drawer no lee los combos de keymap.c: se agregan a mano.
 # p = posiciones en el orden de LAYOUT (W=14, F=15, S=27, E=32, H=43, ","=44, "."=45).
 # S + E no es un combo: son los dos Shift, que activan Caps Word.

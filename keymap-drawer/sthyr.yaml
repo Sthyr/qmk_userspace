@@ -1,27 +1,38 @@
 layout: {qmk_keyboard: silakka54, layout_name: LAYOUT}
 layers:
   Base:
-  - ['-', '@', ¡, '!', ¿, '?', '', '''', '"', Menú, '', ImpPt]
-  - [Esc, Q, W, F, P, B, J, L, U, Y, Ñ, Supr]
   - - {t: Juegos, h: fijar}
+    - ''
+    - ¡
+    - '!'
+    - ¿
+    - '?'
+    - ''
+    - «
+    - »
+    - Menú
+    - ''
+    - ImpPt
+  - [Esc, Q, W, F, P, B, J, L, U, Y, ´, Supr]
+  - - ''
     - {t: A, h: Super}
     - {t: R, h: Alt}
     - {t: S, h: Shift}
-    - {t: T, h: Mouse}
+    - T
     - {t: G, h: Meh}
-    - {t: M, h: Números}
+    - M
     - {t: N, h: Ctrl}
     - {t: E, h: Shift}
     - {t: I, h: Alt}
     - {t: O, h: Super}
-    - ;
-  - [Caps Word, Z, X, C, D, V, K, H, ',', ., '-', ´]
-  - - Esc
+    - ''''
+  - [Caps Word, Z, X, C, D, V, K, H, ',', ., Ñ, '-']
+  - - {t: Esc, h: Mouse}
     - {t: ␣, h: Navegación}
     - {t: ⇥, h: Ctrl}
     - {t: ⏎, h: Símbolos}
-    - ⌫
-    - Supr
+    - {t: ⌫, h: Números}
+    - Repetir
   Navegación:
   - - {t: ▽, type: trans}
     - {t: ▽, type: trans}
@@ -34,13 +45,13 @@ layers:
     - {t: ▽, type: trans}
     - {t: ▽, type: trans}
     - {t: ▽, type: trans}
-    - Boot
+    - {t: ▽, type: trans}
   - - {t: ▽, type: trans}
-    - F1
-    - F2
-    - F3
-    - F4
-    - F5
+    - {t: Guardar, h: C-x C-s}
+    - {t: M-x, h: comando}
+    - {t: C-g, h: cancelar}
+    - {t: Buffer, h: C-x b}
+    - {t: C-x, h: prefijo}
     - {t: ▽, type: trans}
     - Inicio
     - AvPág
@@ -48,27 +59,27 @@ layers:
     - Fin
     - {t: ▽, type: trans}
   - - {t: ▽, type: trans}
-    - F6
+    - Super
     - Alt
     - Shift
     - Ctrl
-    - F7
     - {t: Marca, h: C-SPC}
+    - {t: ▽, type: trans}
     - ←
     - ↓
     - ↑
     - →
     - {t: ▽, type: trans}
   - - {t: ▽, type: trans}
-    - F8
-    - F9
-    - F10
-    - F11
-    - F12
+    - {t: Deshac, h: C-/}
+    - {t: Cortar, h: S-Supr}
+    - {t: Copiar, h: C-Ins}
+    - {t: Pegar, h: S-Ins}
+    - {t: Rehac, h: C-M-_}
     - {t: ▽, type: trans}
     - {t: Pest ←, h: C-S-TAB}
-    - {t: Deshac, h: C-/}
-    - {t: Rehac, h: C-M-_}
+    - {t: Inicio doc, h: C-Inicio}
+    - {t: Fin doc, h: C-Fin}
     - {t: Pest →, h: C-TAB}
     - {t: ▽, type: trans}
   - - {t: ▽, type: trans}
@@ -78,7 +89,7 @@ layers:
     - {t: ▽, type: trans}
     - {t: ▽, type: trans}
   Números:
-  - - BloqNum
+  - - {t: ▽, type: trans}
     - {t: ▽, type: trans}
     - {t: ▽, type: trans}
     - {t: ▽, type: trans}
@@ -91,7 +102,7 @@ layers:
     - {t: ▽, type: trans}
     - {t: ▽, type: trans}
   - - {t: ▽, type: trans}
-    - {t: ▽, type: trans}
+    - ':'
     - '7'
     - '8'
     - '9'
@@ -108,7 +119,7 @@ layers:
     - '5'
     - '6'
     - +
-    - {type: held}
+    - {t: ▽, type: trans}
     - {t: ▽, type: trans}
     - {t: ▽, type: trans}
     - {t: ▽, type: trans}
@@ -130,61 +141,116 @@ layers:
     - '0'
     - .
     - {t: ▽, type: trans}
-    - {t: ▽, type: trans}
+    - {type: held}
     - {t: ▽, type: trans}
   Símbolos:
   - - {t: ▽, type: trans}
     - {t: ▽, type: trans}
-    - {t: ▽, type: trans}
-    - {t: ▽, type: trans}
-    - {t: ▽, type: trans}
-    - {t: ▽, type: trans}
-    - {t: ▽, type: trans}
-    - {t: ▽, type: trans}
-    - {t: ▽, type: trans}
-    - {t: ▽, type: trans}
+    - '!='
+    - ==
+    - <=
+    - '>='
+    - ->
+    - =>
+    - '::'
+    - ../
     - {t: ▽, type: trans}
     - {t: ▽, type: trans}
   - - {t: ▽, type: trans}
-    - ¿
-    - '?'
-    - '='
-    - '['
-    - '%'
-    - ´ suelta
-    - ']'
-    - ^
+    - '!'
     - '*'
-    - '|'
+    - /
+    - ':'
+    - ^
+    - '~'
+    - '#'
+    - $
+    - \
+    - '`'
     - {t: ▽, type: trans}
   - - {t: ▽, type: trans}
-    - ':'
-    - '"'
+    - +
+    - '='
     - (
     - '{'
-    - '#'
+    - '%'
     - '&'
     - '}'
     - )
-    - \
-    - ;
+    - '"'
+    - ''''
     - AltGr
   - - {t: ▽, type: trans}
-    - ¡
-    - '!'
-    - $
-    - +
-    - '~'
-    - '`'
-    - /
-    - ''''
+    - '?'
+    - '|'
     - <
-    - '>'
+    - '['
+    - ;
     - '@'
-  - - — raya
+    - ']'
+    - '>'
+    - — raya
+    - ´ suelta
+    - {t: ▽, type: trans}
+  - - Repetir
     - '-'
     - _
     - {type: held}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+  Función:
+  - - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - Boot
+  - - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - F7
+    - F8
+    - F9
+    - F10
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - Reiniciar
+  - - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - F4
+    - F5
+    - F6
+    - F11
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - BloqNum
+  - - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - F1
+    - F2
+    - F3
+    - F12
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+  - - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
+    - {t: ▽, type: trans}
     - {t: ▽, type: trans}
     - {t: ▽, type: trans}
   Mouse:
@@ -216,7 +282,7 @@ layers:
     - {t: ▽, type: trans}
     - Mute
     - ⏹
-    - {type: held}
+    - {t: ▽, type: trans}
     - Vol-
     - Atrás
     - Mouse ←
@@ -236,7 +302,7 @@ layers:
     - {t: ▽, type: trans}
     - {t: ▽, type: trans}
     - {t: ▽, type: trans}
-  - - {t: ▽, type: trans}
+  - - {type: held}
     - {t: ▽, type: trans}
     - {t: ▽, type: trans}
     - Clic izq

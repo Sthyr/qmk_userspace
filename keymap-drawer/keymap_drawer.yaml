@@ -10,6 +10,14 @@ parse_config:
     E_REH: {t: Rehac, h: C-M-_}
     E_TABS: {t: Pest →, h: C-TAB}
     E_TABA: {t: Pest ←, h: C-S-TAB}
+    E_MX: {t: M-x, h: comando}
+    E_CG: {t: C-g, h: cancelar}
+    E_CX: {t: C-x, h: prefijo}
+    CB_COPY: {t: Copiar, h: C-Ins}
+    CB_PSTE: {t: Pegar, h: S-Ins}
+    CB_CUT: {t: Cortar, h: S-Supr}
+    D_INI: {t: Inicio doc, h: C-Inicio}
+    D_FIN: {t: Fin doc, h: C-Fin}
     HM_A: {t: A, h: Super}
     HM_R: {t: R, h: Alt}
     HM_S: {t: S, h: Shift}
@@ -48,6 +56,8 @@ parse_config:
     AI_ACUT: '´'
     AI_IQUE: '¿'
     AI_IEXL: '¡'
+    AI_LAQU: '«'
+    AI_RAQU: '»'
     M_RAYA: '— raya'
     KC_MINS: '-'
     KC_EQL: '='
@@ -80,6 +90,18 @@ parse_config:
     KC_RABK: '>'
     KC_QUES: '?'
     M_ACUTE: '´ suelta'
+    M_NEQ: '!='
+    M_EQEQ: '=='
+    M_LTEQ: '<='
+    M_GTEQ: '>='
+    M_ARROW: '->'
+    M_FATAR: '=>'
+    M_DCOLN: '::'
+    M_UPDIR: '../'
+    QK_REP: 'Repetir'
+    M_SAVE: {t: Guardar, h: C-x C-s}
+    M_BUF: {t: Buffer, h: C-x b}
+    QK_RBT: 'Reiniciar'
     KC_NO: ''
     KC_SPC: '␣'
     KC_BSPC: '⌫'
