@@ -112,8 +112,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_SYM] = LAYOUT(
         _______, _______, M_NEQ,   M_EQEQ,  M_LTEQ,  M_GTEQ,      M_ARROW, M_FATAR, M_DCOLN, M_UPDIR, _______, _______,
         _______, KC_EXLM, KC_ASTR, KC_SLSH, KC_COLN, KC_CIRC,     KC_TILD, KC_HASH, KC_DLR,  KC_BSLS, KC_GRV,  _______,
-        _______, KC_PLUS, KC_EQL,  KC_LPRN, KC_LCBR, KC_PERC,     KC_AMPR, KC_RCBR, KC_RPRN, KC_DQUO, KC_QUOT, KC_RALT,
-        _______, KC_QUES, KC_PIPE, KC_LABK, KC_LBRC, KC_SCLN,     KC_AT,   KC_RBRC, KC_RABK, M_RAYA,  M_ACUTE, _______,
+        _______, KC_PLUS, KC_EQL,  KC_LPRN, KC_LCBR, KC_SCLN,     KC_AMPR, KC_RCBR, KC_RPRN, KC_DQUO, KC_QUOT, KC_RALT,
+        _______, KC_QUES, KC_PIPE, KC_LABK, KC_LBRC, KC_PERC,     KC_AT,   KC_RBRC, KC_RABK, M_RAYA,  M_ACUTE, _______,
                                    QK_REP,  KC_MINS, KC_UNDS,     _______, _______, _______
     ),
     // Función (mantener Espacio y Enter a la vez): F1-F12 como el numpad de
@@ -156,10 +156,12 @@ const char chordal_hold_layout[MATRIX_ROWS][MATRIX_COLS] PROGMEM = LAYOUT(
 // Combos: dos teclas a la vez producen otra (para no usar el meñique)
 const uint16_t PROGMEM combo_esc[]  = {KC_W, KC_F, COMBO_END};
 const uint16_t PROGMEM combo_acut[]  = {KC_COMM, KC_DOT, COMBO_END};
+const uint16_t PROGMEM combo_acuti[] = {KC_C, KC_D, COMBO_END};
 const uint16_t PROGMEM combo_mouse[] = {KC_H, KC_COMM, COMBO_END};
 combo_t key_combos[] = {
     COMBO(combo_esc,   KC_ESC),     // W + F -> Esc
     COMBO(combo_acut,  AI_ACUT),    // , + . -> ´ (tecla muerta)
+    COMBO(combo_acuti, AI_ACUT),    // C + D -> ´ con la izquierda: la vocal (ó, í, é, ú) queda en la otra mano
     COMBO(combo_mouse, TG(_MOUSE)), // H + , -> activar/desactivar Mouse
 };
 
